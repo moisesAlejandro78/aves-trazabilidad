@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Aviario - Registro y Trazabilidad de Aves</title>
+  <link rel="stylesheet" href="main.css">
+  <style>
+    body { height:auto; font-family:'ARCADECLASSIC', monospace; background:#222; color:#eee; padding:12px; }
+    h1,h2 { margin:6px 0; letter-spacing:1px; }
+    .cielo { position:relative; width:100%; height:420px; overflow:hidden; border:3px solid #000;
+             background:#6FBCCC url(images/sky.png) repeat-x bottom; }
+    #pasado { opacity:.9; }
+    .panel { display:flex; gap:12px; flex-wrap:wrap; margin:10px 0; align-items:flex-start; }
+    button { font-family:inherit; font-size:16px; padding:6px 10px; cursor:pointer; }
+    table { border-collapse:collapse; } td { padding:3px 8px; border-bottom:1px solid #555; }
+    #slider { width:100%; }
+  </style>
+</head>
+<body>
+  <h1>Aviario · Event Sourcing</h1>
+  <div class="panel">
+    <button id="btnCrear">+ Generar ave</button>
+    <button id="btnPausa">Pausar registro</button>
+    <button id="btnRecon">Reconstruir SQL desde eventos</button>
+    <button id="btnHist">Actualizar historial</button>
+  </div>
+
+  <h2>Estado actual (Supabase)</h2>
+  <div id="aviario" class="cielo"></div>
+  <table><tbody id="lista"></tbody></table>
+
+  <h2>Máquina del tiempo (Firestore)</h2>
+  <div id="etiqueta"></div>
+  <input type="range" id="slider" min="0" max="0" value="0">
+  <div id="pasado" class="cielo"></div>
+
+  <!-- Librerías -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- Tu código -->
+  <script src="js/config.js"></script>
+  <script src="js/eventos.js"></script>
+  <script src="js/proyeccion.js"></script>
+  <script src="js/aviario.js"></script>
+</body>
+</html>
